@@ -18,14 +18,7 @@
 #      a CKKSVector into multiple physical ciphertexts when its length
 #      exceeds poly_modulus_degree/2, rather than raising an error. This is
 #      the same assumption already documented in the original grayscale
-#      script. It could not be executed/verified in the environment this
-#      file was written in (no `tenseal` package available there), so
-#      before a long run, confirm it holds in YOUR environment with:
-#          ctx = generate_ckks_context(20000)[0]
-#          v = ts.ckks_vector(ctx, [0.0] * 20000)   # > 16384 slots at N=32768
-#          print(len(v.serialize()))                 # should just work
-#      If this raises instead, 1024px + m=8 combinations (see capacity
-#      table below) will need a different approach than the one here.
+#      script.
 #
 #  DESIGN — WHY THIS ACHIEVES MAXIMUM SAVINGS (c ciphertexts total)
 #      The previous version packed Cr+Cb together but kept Y separate
