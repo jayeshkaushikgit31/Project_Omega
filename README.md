@@ -91,7 +91,7 @@ Each run prints one CSV line: `variant,mode,size,op,m,N,upload_MiB,download_MiB,
 
 - `real_rubato.py` is the image front-end. It normalises RGB pixels to [-1, 1], tiles each channel with a 1-pixel halo and packs the tiles into Rubato words.
 - `go_real_rubato/` holds the Go client and server. The client keeps all secrets, encrypts with Rubato128S and decrypts the returned CKKS ciphertexts. The server holds only public keys. It transciphers with HalfBoot and applies the pixel-wise or 3×3 operation.
-- `MT-PRO/` is the lattigo v2 fork of the RtF framework (Apache 2.0, see `MT-PRO/Code/RTFLICENSE` and `NOTICE`). `go.mod` points to it. It cannot be cloned in this repository, so clone it locally before running the tranciphering code.
+- `MT-PRO/` is the lattigo v2 fork of the RtF framework (Apache 2.0, see `MT-PRO/Code/RTFLICENSE` and `NOTICE`). `go.mod` points to it. It cannot be cloned in this repository, so clone it locally before running the transciphering code.
 
 Build with Go 1.23 (`go build ./client ./server`). Start the server, then run `RUBATO_TOKEN=... python real_rubato.py --size 256 --op convolution --save out.png`. The first run uploads the evaluation keys, which take tens of GB.
 
