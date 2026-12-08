@@ -1,0 +1,25 @@
+Raw-pixel baseline (paper Table 8): raw pixels densely packed into N/2 slots, 3-prime chain [60,40,60], upload only.
+Measured fresh ciphertext size: 0.439 MiB at N=16384 (0.877 MiB at N=32768, i.e. identical per slot).
+Galois keys needed by raw convolution (TenSEAL default power-of-two rotation set, incl. public context): 36.0 MiB at N=16384, 77.4 MiB at N=32768.
+The compression pipeline needs no Galois or relinearisation keys.
+
+mode size ciphertexts(N=16384) raw_upload_MiB
+gray               256     8      3.5
+gray               512    32     14.0
+gray              1024   128     56.2
+gray              2048   512    224.8
+rgb(YCbCr 4:2:0)   256    12      5.3
+rgb(YCbCr 4:2:0)   512    48     21.1
+rgb(YCbCr 4:2:0)  1024   192     84.3
+
+--- Multi-image packing (computed from measured ciphertext sizes, 3-prime chain, N=16384) ---
+Fresh ciphertext 0.439 MiB, last-level ciphertext 0.25 MiB; images per ciphertext = floor(8192 / blocks).
+size op    m blocks imgs/ct per-image upload  raw upload
+256 Pixel  8  1024   8      1.21 MiB           3.5 MiB
+256 Conv   8  1849   4      3.29 MiB           3.5 MiB
+256 Pixel 16   256  32      0.86 MiB           3.5 MiB
+256 Conv  16   361  22      1.40 MiB           3.5 MiB
+512 Pixel  8  4096   2      4.83 MiB          14.0 MiB
+512 Conv   8  7396   1     13.17 MiB          14.0 MiB
+512 Pixel 16  1024   8      3.46 MiB          14.0 MiB
+512 Conv  16  1369   5      6.15 MiB          14.0 MiB

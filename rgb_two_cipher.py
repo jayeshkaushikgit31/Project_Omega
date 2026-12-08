@@ -371,7 +371,8 @@ def compress_plane(plane: np.ndarray, m: int, c: int, quality: int,
         pad_h += 2
         pad_w += 2
 
-    working_image = np.pad(plane, ((0, pad_h), (0, pad_w)), mode='reflect')
+    t = 1 if use_overlap_trick else 0   # 1px top/left halo so the output aligns with the input
+    working_image = np.pad(plane, ((t, pad_h - t), (t, pad_w - t)), mode='reflect')
     padded_h, padded_w = working_image.shape
 
     compressed_payload = []

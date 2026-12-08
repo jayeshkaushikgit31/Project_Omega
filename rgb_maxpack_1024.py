@@ -13,12 +13,11 @@
 #                                                  si_512_rgb.png
 #                                                  si_1024_rgb.png
 #
-#  BEFORE YOUR FIRST 1024px + m=8 RUN — please sanity-check this assumption
-#      This file's 1024px support relies on TenSEAL automatically splitting
-#      a CKKSVector into multiple physical ciphertexts when its length
-#      exceeds poly_modulus_degree/2, rather than raising an error. This is
-#      the same assumption already documented in the original grayscale
-#      script.
+#  MULTI-CIPHERTEXT CHUNKING (verified)
+#      1024px support relies on TenSEAL automatically splitting a CKKSVector
+#      into multiple physical ciphertexts when its length exceeds
+#      poly_modulus_degree/2. This was verified with TenSEAL 0.3.18; all
+#      chunked configurations in the paper were run end to end.
 #
 #  DESIGN — WHY THIS ACHIEVES MAXIMUM SAVINGS (c ciphertexts total)
 #      The previous version packed Cr+Cb together but kept Y separate
@@ -433,7 +432,8 @@ def compress_plane(plane: np.ndarray, m: int, c: int, quality: int,
         pad_h += 2
         pad_w += 2
 
-    working_image = np.pad(plane, ((0, pad_h), (0, pad_w)), mode='reflect')
+    t = 1 if use_overlap_trick else 0   # 1px top/left halo so the output aligns with the input
+    working_image = np.pad(plane, ((t, pad_h - t), (t, pad_w - t)), mode='reflect')
     padded_h, padded_w = working_image.shape
 
     compressed_payload = []

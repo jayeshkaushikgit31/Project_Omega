@@ -336,7 +336,8 @@ def client_compress_and_encrypt(image: np.ndarray, context, m: int, c: int,
         pad_h += 2
         pad_w += 2
 
-    working_image = np.pad(image, ((0, pad_h), (0, pad_w)), mode='reflect')
+    t = 1 if use_overlap_trick else 0   # 1px top/left halo so the output aligns with the input
+    working_image = np.pad(image, ((t, pad_h - t), (t, pad_w - t)), mode='reflect')
     padded_h, padded_w = working_image.shape
 
     compressed_payload = []

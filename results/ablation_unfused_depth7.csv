@@ -1,0 +1,17 @@
+variant,mode,size,op,m,N,upload_MiB,download_MiB,client_enc_s,server_s,client_dec_s
+deep,gray,256,Pixel,8,16384,34.56,5.50,0.50,5.44,0.05
+deep,gray,256,Pixel,16,16384,98.98,15.76,1.43,35.64,0.08
+deep,gray,256,Convolution,8,16384,47.13,7.50,0.72,7.43,0.08
+deep,gray,256,Convolution,16,16384,109.97,17.51,1.60,41.28,0.09
+deep,gray,512,Pixel,8,16384,34.56,5.50,0.61,5.38,0.14
+deep,gray,512,Pixel,16,16384,98.97,15.76,1.39,33.09,0.13
+deep,gray,512,Convolution,8,16384,47.13,7.50,0.88,7.13,0.25
+deep,gray,512,Convolution,16,16384,109.96,17.51,1.54,40.91,0.17
+deep,gray,1024,Pixel,8,32768,69.13,11.00,1.44,10.56,0.51
+deep,gray,1024,Pixel,16,32768,197.96,31.51,3.15,71.10,0.43
+deep,gray,1024,Convolution,8,32768,188.53,30.01,3.95,31.83,1.02
+deep,gray,1024,Convolution,16,32768,219.96,35.01,3.87,88.55,0.57
+deep,gray,2048,Pixel,8,32768,276.51,44.01,6.42,47.81,2.23
+deep,gray,2048,Pixel,16,32768,197.96,31.51,4.21,73.59,1.55
+deep,gray,2048,Convolution,8,32768,754.15,120.03,14.85,134.27,4.06
+deep,gray,2048,Convolution,16,32768,439.92,70.02,8.29,176.30,2.17

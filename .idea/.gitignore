@@ -3,19 +3,3 @@
 /workspace.xml
 # Editor-based HTTP Client requests
 /httpRequests/
-
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.eggs/
-venv/
-.venv/
-env/
-
-# PyCharm
-.idea/
-
-# OS
-.DS_Store
-Thumbs.db
